@@ -10,4 +10,3 @@ export { default as SignUp } from './SignIn';
 export { default as Materials } from './Materials';
 export { default as EditMaterial } from './Materials/Editar';
 export { default as NewMaterial } from './Materials/Lancar';
-

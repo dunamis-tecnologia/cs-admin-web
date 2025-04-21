@@ -28,41 +28,66 @@ const SidebarLayout: React.FC<React.PropsWithChildren> = ({ children }) => {
 
   const links = React.useMemo(
     () => [
+      // ALTEAÇÕES MARCOS INICIO - PATO
       {
         icon: RiLayoutMasonryFill,
-        label: 'Materiais',
-        startsWith: '/materiais',
-        roles: ['/admin', '/fiscal'],
-        to: '/materiais',
-      },
-      {
-        icon: RiLayoutMasonryFill,
-        label: 'Relatórios',
-        startsWith: '/relatorios',
+        label: 'Perdas',
+        startsWith: '/perdas',
         roles: ['/admin'],
-        to: '/relatorios',
+        to: '/',
         submenu: [
-          { to: '/relatorios/entrada', label: 'Entrada', icon: PlusIcon, roles: ['/admin'] },
-          { to: '/relatorios/saida', label: 'Saída', icon: ListBulletIcon, roles: ['/admin'] },
-        ],
-      },
-      {
-        icon: Cog8ToothIcon,
-        label: 'Configuração',
-        startsWith: '/configuracao',
-        roles: ['/master'],
-        to: '/configuracao',
-        submenu: [
-          { to: '/estoques', label: 'Gerenciar Estoques', icon: PlusIcon, roles: ['/admin'] },
-          { to: '/empresas', label: 'Gerenciar Empresas', icon: PlusIcon, roles: ['/admin'] },
           {
-            to: '/minhas-anotacoes/lista',
-            label: 'Lista de Anotações',
-            icon: FaList,
-            roles: ['/user'],
+            to: '/perdas/avaliacoes',
+            label: 'Avaliações',
+            icon: PlusIcon,
+            roles: ['/admin'],
+          },
+          {
+            to: '/perdas/alocacao-De-Tempo',
+            label: 'Alocação de Tempo',
+            icon: PlusIcon,
+            roles: ['/admin'],
           },
         ],
       },
+
+      // ALTEAÇÕES MARCOS FIM - PATO
+
+      // {
+      //   icon: RiLayoutMasonryFill,
+      //   label: 'Materiais',
+      //   startsWith: '/materiais',
+      //   roles: ['/admin', '/fiscal'],
+      //   to: '/materiais',
+      // },
+      // {
+      //   icon: RiLayoutMasonryFill,
+      //   label: 'Relatórios',
+      //   startsWith: '/relatorios',
+      //   roles: ['/admin'],
+      //   to: '/relatorios',
+      //   submenu: [
+      //     { to: '/relatorios/entrada', label: 'Entrada', icon: PlusIcon, roles: ['/admin'] },
+      //     { to: '/relatorios/saida', label: 'Saída', icon: ListBulletIcon, roles: ['/admin'] },
+      //   ],
+      // },
+      // {
+      //   icon: Cog8ToothIcon,
+      //   label: 'Configuração',
+      //   startsWith: '/configuracao',
+      //   roles: ['/master'],
+      //   to: '/configuracao',
+      //   submenu: [
+      //     { to: '/estoques', label: 'Gerenciar Estoques', icon: PlusIcon, roles: ['/admin'] },
+      //     { to: '/empresas', label: 'Gerenciar Empresas', icon: PlusIcon, roles: ['/admin'] },
+      //     {
+      //       to: '/minhas-anotacoes/lista',
+      //       label: 'Lista de Anotações',
+      //       icon: FaList,
+      //       roles: ['/user'],
+      //     },
+      //   ],
+      // },
     ],
     [],
   );
@@ -122,7 +147,8 @@ const SidebarLayout: React.FC<React.PropsWithChildren> = ({ children }) => {
         } space-y-6 py-7 transition-width duration-200 flex flex-col z-20 overflow-hidden`}
       >
         <div className='flex py-2 mx-4 my-2 justify-center items-center'>
-          <img src={logo} alt='Logo' className='w-[130px] h-70' />
+          {/* <img src={logo} alt='Logo' className='w-[130px] h-70' /> */}
+          <h1>MIPI - V2</h1>
         </div>
         <div className='mx-5'>
           <hr className='border-white'></hr>
