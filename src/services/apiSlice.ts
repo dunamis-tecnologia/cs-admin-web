@@ -1,6 +1,7 @@
 import { getOidc } from '@/oidc';
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { ApiTags } from '@/features/types';
+import { RootState } from '@/store';
 
 export const baseUrl = 'https://api.ludolabs.rocks/api/v1';
 
@@ -14,13 +15,19 @@ export const fetchWithAuth = async () => {
 
 export const apiSlice = createApi({
   reducerPath: 'api',
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_API_URL,
-    prepareHeaders: (headers) => {
-      const token = localStorage.getItem('@App:token');
+    baseQuery: fetchBaseQuery({
+    baseUrl,
+    prepareHeaders: async (headers, { getState }) => {
+      const token = await fetchWithAuth();
       if (token) {
-        headers.set('authorization', `Bearer ${token}`);
+        headers.set('Authorization', `Bearer ${token}`);
       }
+      const state = getState() as RootState;
+      const tenantId = state.selectedTenant?.tenantId;
+      if (tenantId) {
+        headers.set('X-Tenant-ID', tenantId);
+      }
+
       return headers;
     },
   }),

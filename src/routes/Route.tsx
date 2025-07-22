@@ -12,7 +12,6 @@ const PrivateRoute: React.FC<{ requiredPermissions?: string[] }> = ({
     requiredPermissions.includes('*') ||
     requiredPermissions.some((permission) => decodedIdToken?.groups?.includes(permission));
 
-  console.log('decodedIdToken', decodedIdToken);
   return isUserLoggedIn ? (
     hasPermission ? (
       <Layout>

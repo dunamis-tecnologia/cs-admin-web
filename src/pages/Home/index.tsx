@@ -17,11 +17,6 @@ import { DateRangePicker } from '@components/ui/DateRangePicker';
 import SuggestedCampaignCard  from '@components/ui/SuggestedCampainCard';
 import RecommendedProductCard from '@components/ui/RecommendedSuggestionCard';
 
-interface MostSoldItem {
-  itemName: string;
-  totalQuantitySold: number;
-}
-
 const Home = () => {
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -43,8 +38,11 @@ const Home = () => {
   // Filter the fetched data based on the search term
   const filteredSalesData = useMemo(() => {
     if (!mostSoldItemsData?.data) return [];
+    // Se não houver termo de busca, retorna todos os dados
+    if (!searchTerm.trim()) return mostSoldItemsData.data;
+    // Se houver termo de busca, filtra normalmente
     return mostSoldItemsData.data.filter((item) =>
-      item.itemName.toLowerCase().includes(searchTerm.toLowerCase()),
+      item.itemName?.toLowerCase().includes(searchTerm.toLowerCase())
     );
   }, [searchTerm, mostSoldItemsData]);
 

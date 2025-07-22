@@ -3,6 +3,9 @@ import { useLocation } from 'react-router-dom';
 import SidebarItem, { SidebarSubmenuItemProps } from './SidebarItem';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
+import { LogOut } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import OptionMenu from '@/components/ui/OptionMenu';
 
 export interface SidebarLinkProps {
   icon: React.ElementType;
@@ -22,6 +25,11 @@ interface SidebarProps {
   logo: string;
   version?: string;
   developer?: string;
+  userName?: string;
+  tenantOptions?: { value: string; label: string; }[];
+  tenantValue?: string;
+  onTenantChange?: (value: string) => void;
+  onSignOut?: () => void;
 }
 
 const Sidebar = ({
@@ -33,6 +41,11 @@ const Sidebar = ({
   logo,
   version,
   developer,
+  userName,
+  tenantOptions,
+  tenantValue,
+  onTenantChange,
+  onSignOut,
 }: SidebarProps) => {
   const location = useLocation();
 
@@ -46,7 +59,7 @@ const Sidebar = ({
     <div
       className={cn(
         'bg-gradient-to-b from-[#1a1c2e] to-[#16162a] text-white',
-        'h-full fixed space-y-6 py-4 transition-all duration-200 flex flex-col z-50',
+        'fixed h-full space-y-6 py-4 transition-all duration-200 flex flex-col z-20',
         isSidebarOpen ? 'w-64' : 'w-20',
       )}
     >
@@ -73,9 +86,38 @@ const Sidebar = ({
       </ScrollArea>
 
       <footer className='px-4 py-3 border-t border-white/10'>
-        <div className='flex-col justify-center items-center hidden sm:flex space-y-1'>
+        <div className='hidden md:flex flex-col justify-center items-center space-y-1'>
           <div className='text-xs font-medium text-white/70'>{version}</div>
           <div className='text-xs text-white/50'>{developer}</div>
+        </div>
+
+        {/* Mobile Footer */}
+        <div className={cn(
+          'flex flex-col space-y-4 md:hidden',
+          !isSidebarOpen && 'hidden'
+        )}>
+          <div className='flex flex-col space-y-2'>
+            <span className='text-sm text-white/70'>Usuário</span>
+            <span className='text-sm font-medium text-white'>{userName}</span>
+          </div>
+
+          <div className='flex flex-col space-y-2'>
+            <span className='text-sm text-white/70'>Empresa</span>
+            <OptionMenu
+              options={tenantOptions || []}
+              value={tenantValue}
+              onChange={onTenantChange}
+            />
+          </div>
+
+          <Button
+            variant="ghost"
+            className="w-full justify-start text-white hover:text-white hover:bg-white/10"
+            onClick={onSignOut}
+          >
+            <LogOut className="mr-2 h-4 w-4" />
+            Sair
+          </Button>
         </div>
       </footer>
     </div>

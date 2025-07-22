@@ -8,6 +8,8 @@ interface OptionMenuProps {
   value: string;
   searchable?: boolean;
   noDefault?: boolean;
+  placeholder?: string;
+  disabled?: boolean;
 }
 
 const OptionMenu: React.FC<OptionMenuProps> = ({
@@ -16,6 +18,8 @@ const OptionMenu: React.FC<OptionMenuProps> = ({
   value,
   searchable = false,
   noDefault = false,
+  placeholder = 'Selecione...',
+  disabled = false,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredOptions, setFilteredOptions] = useState(options);
@@ -35,87 +39,69 @@ const OptionMenu: React.FC<OptionMenuProps> = ({
   }, [searchTerm, options]);
 
   useEffect(() => {
-    if (menuRef.current) {
-      const maxLength = Math.max(...options.map((option) => option.label.length));
-      menuRef.current.style.minWidth = `${maxLength}ch`;
-    }
-  }, [options]);
-
-  useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     };
-
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
 
-  const handleSelect = (value: string) => {
-    onChange(value);
+  const handleSelect = (val: string) => {
+    onChange(val);
     setSearchTerm('');
     setIsOpen(false);
   };
 
   return (
-    <div className='relative' ref={menuRef}>
-      <div
-        role='button'
-        tabIndex={0}
-        className='p-2 border rounded shadow w-full cursor-pointer flex items-center justify-between'
-        onClick={() => setIsOpen(!isOpen)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            setIsOpen(!isOpen);
-          }
-        }}
+    <div className="relative w-full" ref={menuRef}>
+      <button
+        type="button"
+        disabled={disabled}
+        className={`w-full px-3 py-2 border rounded-md bg-white text-gray-900 text-left flex items-center justify-between focus:outline-none focus:ring-2 focus:ring-primary transition disabled:opacity-60 disabled:cursor-not-allowed ${isOpen ? 'ring-2 ring-primary' : ''}`}
+        onClick={() => !disabled && setIsOpen((prev) => !prev)}
+        aria-haspopup="listbox"
+        aria-expanded={isOpen}
       >
-        <div className='flex items-center w-full'>
-          {options.find((option) => option.value === value)?.label || 'Selecione...'}
-          {value && <FaCheck className='ml-2' />}
-        </div>
-        <span
-          className={`transform transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`}
-        >
-          <ChevronDownIcon className='w-5 h-5' />
+        <span className="truncate flex items-center gap-2">
+          {options.find((option) => option.value === value)?.label || <span className="text-gray-400">{placeholder}</span>}
+          {value && <FaCheck className="text-primary" />}
         </span>
-      </div>
+        <ChevronDownIcon className={`w-5 h-5 ml-2 text-gray-500 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
       {isOpen && (
-        <div className='absolute z-10 left-0 w-full bg-white border rounded shadow max-h-60 overflow-y-auto'>
+        <div className="absolute left-0 mt-1 w-full bg-white border rounded-md shadow-lg z-20 max-h-60 overflow-y-auto animate-fade-in">
           {searchable && (
-            <div className='p-2'>
+            <div className="p-2">
               <input
-                type='text'
+                type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder='Buscar...'
-                className='w-full mb-2 p-2 border rounded'
-                onFocus={() => setIsOpen(true)}
+                placeholder="Buscar..."
+                className="w-full p-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary text-gray-900 bg-white"
+                autoFocus
               />
             </div>
           )}
+          {filteredOptions.length === 0 && (
+            <div className="p-2 text-gray-400 text-sm bg-white">Nenhuma opção encontrada</div>
+          )}
           {filteredOptions.map((option) => (
-            <div
+            <button
               key={option.value}
-              role='option'
+              type="button"
+              role="option"
               aria-selected={option.value === value}
               tabIndex={0}
               onClick={() => handleSelect(option.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  handleSelect(option.value);
-                }
-              }}
-              className={`p-2 cursor-pointer hover:bg-gray-200 flex items-center justify-between ${
-                option.value === value ? 'bg-gray-100' : ''
-              }`}
+              className={`w-full text-left px-3 py-2 flex items-center justify-between hover:bg-gray-100 focus:bg-gray-100 transition cursor-pointer ${option.value === value ? 'bg-gray-100 font-semibold text-primary' : 'text-gray-900 bg-white'}`}
             >
-              {option.label}
-              {option.value === value && <FaCheck />}
-            </div>
+              <span className="truncate">{option.label}</span>
+              {option.value === value && <FaCheck className="text-primary" />}
+            </button>
           ))}
         </div>
       )}
