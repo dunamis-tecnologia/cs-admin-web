@@ -74,8 +74,8 @@ const FullSidebar = ({
       <div className='p-4 border-b border-white/10'>
         <OptionMenu
           options={tenantOptions || []}
-          value={tenantValue}
-          onChange={onTenantChange}
+          value={tenantValue ?? ''}
+          onChange={onTenantChange ?? (() => {})}
         />
       </div>
       {/* Navigation */}
@@ -92,7 +92,6 @@ const FullSidebar = ({
               submenu={link.submenu}
               isSubmenuOpen={isSubmenuOpen[link.label] || false}
               toggleSubmenu={() => toggleSubmenu(link.label)}
-              onClick={() => {}}
             />
           ))}
         </nav>

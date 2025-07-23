@@ -105,8 +105,8 @@ const Sidebar = ({
             <span className='text-sm text-white/70'>Empresa</span>
             <OptionMenu
               options={tenantOptions || []}
-              value={tenantValue}
-              onChange={onTenantChange}
+              value={tenantValue ?? ''}
+              onChange={onTenantChange ?? (() => {})}
             />
           </div>
 
@@ -125,4 +125,3 @@ const Sidebar = ({
 };
 
 export default Sidebar;
-

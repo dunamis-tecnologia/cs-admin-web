@@ -27,8 +27,6 @@ interface CategoryData {
 }
 
 const Dashboard = () => {
-  const [isLoading, setIsLoading] = useState(true);
-
   // Estados para os diferentes tipos de dados
   const [salesData, setSalesData] = useState<SalesData[]>([]);
   const [topProducts, setTopProducts] = useState<ProductData[]>([]);
@@ -73,13 +71,11 @@ const Dashboard = () => {
       setSalesData(dummySales);
       setTopProducts(dummyProducts);
       setCategoryDistribution(dummyCategories);
-      setIsLoading(false);
     }, 1000);
   }, []);
 
   // Calcular alguns indicadores com base nos dados
   const totalRevenue = salesData.reduce((sum, day) => sum + day.revenue, 0);
-  const averageDailyRevenue = totalRevenue / (salesData.length || 1);
   const totalProductsSold = topProducts.reduce((sum, product) => sum + product.totalQuantitySold, 0);
 
   // Calcular tendência de receita (comparando o último dia com o primeiro)
@@ -166,8 +162,8 @@ const Dashboard = () => {
           <ChartCard title='Faturamento Diário'>
             <LineChart
               data={salesData.map(item => ({
-                name: item.date,
-                value: item.revenue,
+                itemName: item.date,
+                totalQuantitySold: item.revenue,
               }))}
             />
           </ChartCard>
